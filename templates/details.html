@@ -1,0 +1,458 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Crop Details | Crop Yield Prediction</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                linear-gradient(
+                    rgba(228, 242, 232, 0.75),
+                    rgba(197, 223, 205, 0.75)
+                ),
+                url("/static/image/back%20image.jpg");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        /* Navigation */
+
+        nav {
+            background: linear-gradient(90deg, #064b2d, #087443);
+            color: white;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+        }
+
+        nav h2 {
+            font-size: 22px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #b9f28c;
+        }
+
+        /* Main */
+
+        .main {
+            display: flex;
+            justify-content: center;
+            padding: 35px 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 950px;
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 35px rgba(0,70,35,0.13);
+        }
+
+        /* Crop Header */
+
+        .crop-header {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            padding-bottom: 22px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #d4ebd8;
+        }
+
+        .crop-header img {
+            width: 140px;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        .crop-header h1 {
+            color: #07552d;
+            font-size: 34px;
+            margin-bottom: 8px;
+        }
+
+        .crop-header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .crop-tag {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 6px 14px;
+            background: #e5f5e9;
+            color: #087443;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        /* Section Heading */
+
+        h3 {
+            color: #07552d;
+            background: linear-gradient(90deg, #e1f5e6, #f4faf5);
+            padding: 15px 18px;
+            border-left: 5px solid #159653;
+            border-radius: 9px;
+            margin: 28px 0 20px;
+            font-size: 19px;
+        }
+
+        /* Form */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #263b2e;
+            margin-bottom: 9px;
+            font-size: 15px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #d5ded7;
+            border-radius: 9px;
+            font-size: 15px;
+            background: #fbfdfb;
+            transition: 0.3s;
+        }
+
+        input:hover, select:hover {
+            border-color: #55a876;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border: 1.5px solid #159653;
+            box-shadow: 0 0 8px rgba(21,150,83,0.15);
+            background: white;
+        }
+
+        /* Predict Button */
+
+        .predict-btn {
+            width: 100%;
+            margin-top: 35px;
+            padding: 16px;
+            background: linear-gradient(90deg, #07552d, #138047);
+            color: white;
+            border: none;
+            border-radius: 11px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 14px rgba(0,90,40,0.2);
+            transition: 0.3s;
+        }
+
+        .predict-btn:hover {
+            background: linear-gradient(90deg, #138047, #20a45e);
+            transform: translateY(-2px);
+        }
+
+        .footer-text {
+            text-align: center;
+            color: #777;
+            margin-top: 20px;
+            font-size: 13px;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 650px) {
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
+                padding: 18px;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            .container {
+                padding: 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .crop-header img {
+                width: 100px;
+                height: 85px;
+            }
+
+            .crop-header h1 {
+                font-size: 25px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+
+    <nav>
+
+        <h2>🌱 Crop Yield Prediction</h2>
+
+        <div>
+            <a href="/">Home</a>
+        </div>
+
+    </nav>
+
+
+    <!-- Main Container -->
+
+    <div class="main">
+
+        <div class="container">
+
+            <!-- Selected Crop Image -->
+
+            <div class="crop-header">
+
+                {% set crop_images = {
+                    'Potato': 'Potato.png',
+                    'Rice': 'Rice.png',
+                    'Wheat': 'Wheat.png',
+                    'Cotton': 'Cotton.png',
+                    'Maize': 'Corn.png',
+                    'Sugarcane': 'Sugarcane t.png'
+                } %}
+
+                <img
+                    src="{{ url_for('static', filename='image/' + crop_images.get(crop, 'frnd page.png')) }}"
+                    alt="{{ crop }}"
+                >
+
+                <div>
+                    <h1>{{ crop }}</h1>
+                    <p>Enter the following details to predict the crop yield.</p>
+                    <span class="crop-tag">🌱 Selected Crop</span>
+                </div>
+
+            </div>
+
+
+            <!-- Prediction Form -->
+
+            <form action="/predict" method="POST">
+
+                <input type="hidden" name="crop" value="{{ crop }}">
+
+
+                <!-- Soil Details -->
+
+                <h3>🧪 Soil & Nutrient Details</h3>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Nitrogen (kg/ha)</label>
+                        <input type="number" name="N" step="any" required placeholder="Enter nitrogen">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phosphorus (kg/ha)</label>
+                        <input type="number" name="P" step="any" required placeholder="Enter phosphorus">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Potassium (kg/ha)</label>
+                        <input type="number" name="K" step="any" required placeholder="Enter potassium">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Soil pH</label>
+                        <input type="number" name="Soil_pH" step="any" required placeholder="Enter soil pH">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Soil Moisture (%)</label>
+                        <input type="number" name="Soil_Moisture" step="any" required placeholder="Enter soil moisture">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Organic Carbon (%)</label>
+                        <input type="number" name="Organic_Carbon" step="any" required placeholder="Enter organic carbon">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Soil Type</label>
+                        <select name="Soil_Type" required>
+                            <option value="">Select Soil Type</option>
+                            <option value="Clay">Clay</option>
+                            <option value="Loamy">Loamy</option>
+                            <option value="Sandy">Sandy</option>
+                            <option value="Silt">Silt</option>
+                        </select>
+                    </div>
+
+                </div>
+
+
+                <!-- Weather Details -->
+
+                <h3>🌦️ Weather Details</h3>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Temperature (°C)</label>
+                        <input type="number" name="Temperature" step="any" required placeholder="Enter temperature">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Humidity (%)</label>
+                        <input type="number" name="Humidity" step="any" required placeholder="Enter humidity">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Rainfall (mm)</label>
+                        <input type="number" name="Rainfall" step="any" required placeholder="Enter rainfall">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Sunlight Hours</label>
+                        <input type="number" name="Sunlight_Hours" step="any" required placeholder="Enter sunlight hours">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Wind Speed</label>
+                        <input type="number" name="Wind_Speed" step="any" placeholder="Enter wind speed (optional)">
+                    </div>
+
+                </div>
+
+
+                <!-- Location Details -->
+
+                <h3>🌍 Location & Season Details</h3>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Region</label>
+                        <select name="Region" required>
+                            <option value="">Select Region</option>
+                            <option value="North">North</option>
+                            <option value="South">South</option>
+                            <option value="East">East</option>
+                            <option value="West">West</option>
+                            <option value="Central">Central</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Altitude</label>
+                        <input type="number" name="Altitude" step="any" placeholder="Enter altitude (optional)">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Season</label>
+                        <select name="Season" required>
+                            <option value="">Select Season</option>
+                            <option value="Monsoon">Monsoon</option>
+                            <option value="Winter">Winter</option>
+                            <option value="Summer">Summer</option>
+                        </select>
+                    </div>
+
+                </div>
+
+
+                <!-- Farming Details -->
+
+                <h3>🚜 Farming Details</h3>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Irrigation Type</label>
+                        <select name="Irrigation_Type" required>
+                            <option value="">Select Irrigation Type</option>
+                            <option value="Canal">Canal</option>
+                            <option value="Drip">Drip</option>
+                            <option value="Rainfed">Rainfed</option>
+                            <option value="Sprinkler">Sprinkler</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Fertilizer Used</label>
+                        <input type="number" name="Fertilizer_Used" step="any" required placeholder="Enter fertilizer used">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Pesticide Used</label>
+                        <input type="number" name="Pesticide_Used" step="any" required placeholder="Enter pesticide used">
+                    </div>
+
+                </div>
+
+
+                <!-- Predict Button -->
+
+                <button type="submit" class="predict-btn">
+                    📊 Predict Crop Yield
+                </button>
+
+                <p class="footer-text">
+                    Crop Yield Prediction
+                </p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

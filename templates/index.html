@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Yield Prediction</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                linear-gradient(rgba(0, 50, 25, 0.25),
+                rgba(0, 50, 25, 0.25)),
+               
+               url("/static/image/frnd page.png")
+            
+                center/cover no-repeat;
+        }
+
+        /* Navigation Bar */
+        nav {
+            width: 100%;
+            height: 65px;
+            background: #064b2d;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 35px;
+            color: white;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #a8e063;
+        }
+
+        /* Main Section */
+       .main {
+    min-height: calc(100vh - 65px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 8%;
+}
+
+        .content {
+            width: 450px;
+            padding: 35px;
+            background: rgba(255, 255, 255, 0.90);
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+        }
+
+        .content h1 {
+            color: #155c36;
+            font-size: 36px;
+            margin-bottom: 18px;
+        }
+
+        .content p {
+            font-size: 17px;
+            line-height: 1.6;
+            color: #222;
+            margin-bottom: 25px;
+        }
+
+        select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            font-size: 16px;
+            margin-bottom: 22px;
+            background: white;
+        }
+
+        button {
+            background: #07552d;
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #138047;
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                padding: 0 15px;
+            }
+
+            nav a {
+                margin-left: 10px;
+                font-size: 13px;
+            }
+
+            .logo {
+                font-size: 17px;
+            }
+
+            .main {
+                justify-content: center;
+                padding: 25px 15px;
+            }
+
+            .content {
+                width: 100%;
+            }
+
+            .content h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">🌱 Crop Yield Prediction</div>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+        
+        </div>
+    </nav>
+
+    <div class="main">
+
+        <div class="content">
+
+            <h1>Crop Yield Prediction</h1>
+
+            <p>
+                Select a crop to get started and discover its
+                expected yield based on various factors.
+            </p>
+
+            <form action="/details" method="POST">
+
+                <select name="crop" required>
+                    <option value="">🌱 Select Crop</option>
+                    <option value="Rice">Rice</option>
+                    <option value="Potato">Potato</option>
+                    <option value="Wheat">Wheat</option>
+                    <option value="Cotton">Cotton</option>
+                    <option value="Maize">Maize</option>
+                    <option value="Sugarcane">Sugarcane</option>
+                </select>
+
+                <br>
+
+                <button type="submit">
+                    ➜ Get Details
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
+
